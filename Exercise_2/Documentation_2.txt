@@ -1,0 +1,17 @@
+##### **Violated SOLID principles**
+
+1. Open/Closed Principle (OCP)
+2. Dependency Inversion Principle (DIP)
+
+##### **Where the problem occurs**
+
+1. OCP: In case more skills were to be added in the game, the system required modifying the existing SkillSystem class by expanding the switch statement. 
+2. DIP: The SkillSystem class depends on implementation details, such as string identifiers and their specific damage calculation logic. 
+
+##### **Solution's justification**
+
+An interface is created so that each skill implements its own contract without affecting the base class, entirely replacing the switch statement. If new skills were to be added, no existing code would need to be modified, decoupling the system from specific implementations. 
+
+1. ISkillType: Creates an abstraction that defines the contract for applying the specific skill effect to the base damage. 
+2. FireSkill, IceSkill & PoisonSkill: Implement this contract for their respective skill types and effects.
+3. SkillSystem class no longer knows how damage is calculated and depends only on the ISkillType abstraction. 

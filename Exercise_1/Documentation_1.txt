@@ -1,0 +1,20 @@
+##### **Violated SOLID principles**
+
+1. Single Responsibility Principle (SRP)
+2. Open/Closed Principle (OCP)
+
+##### **Where the problem occurs**
+
+1. SRP: The MatchSummary class had multiple responsibilities (storing the match data, calculating the performance, formatting the text summary, and exporting the results). 
+2. OCP: The exporting process was handled through specific methods for each format (ExportToJSON & ExportToXML). Consequently, adding a new export format would require modifying the existing class. 
+
+##### **Solution's justification**
+
+Responsibilities have been separated into independent components:
+
+1. MatchSummary: Represents the match data.
+2. MatchPerformanceCalculator: Calculates the match performance.
+3. MatchSummaryFormatter: Formats the summary text.
+4. IMatchExporter: Defines a contract for the exporting behaviour.
+5. JSONExporter and XMLExporter: Implement the exporting contract for their respective formats, allowing future formats to be added without modifying existing code.
+

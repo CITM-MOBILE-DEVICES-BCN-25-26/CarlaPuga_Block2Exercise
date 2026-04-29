@@ -1,0 +1,17 @@
+##### **Violated SOLID principles**
+
+1. Interface Segregation Principle (ISP)
+2. Liskov Substitution Principle (LSP)
+
+##### **Where the problem occurs**
+
+1. ISP: The problem occurs in the general-purpose IUIElement interface. It forces InventoryButton and InventoryItemSlot classes to depend on and implement methods they don't actually use.
+2. LSP: As a consequence of the ISP violation, the InventoryButton and InventoryItemSlot classes are forced to throw an exception since they don't behave as expected. They implement the IUIElement interface but don't apply all its methods. 
+
+##### **Solution's justification**
+
+Removed dependency on unnecessary methods:
+
+1. The original interface is split into more specific interfaces with only one responsibility: IClickableUIElement, IHoverableUIElement, and IDraggableUIElement.
+2. InventoryButton and InventoryItemSlot classes now only implement the interfaces that match their actual behaviour.
+

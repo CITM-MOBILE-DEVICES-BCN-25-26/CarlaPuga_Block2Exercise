@@ -1,0 +1,18 @@
+##### **Violated SOLID principles**
+
+1. Open/Closed Principle (OCP)
+2. Dependency Inversion Principle (DIP)
+
+##### **Where the problem occurs**
+
+1. OCP: The issue occurs in the RewardSystem class, specifically in the GiveReward function. If new rewards needed to be added in the future, the existing class and its core logic had to be modified. 
+2. DIP: The RewardSystem class depends on the specific details of what each reward does. 
+
+##### **Solution's justification**
+
+This new approach enables the expansion of the game with new features without affecting the current system, thereby avoiding "spaghetti code" and preventing modifications to existing code. 
+
+1. RewardSystem: The conditional chain is entirely removed. 
+2. IRewardType: An interface is created to define the contract for all types of rewards, abstracting the details. 
+3. Coins, Item, and Unlock classes implement the IRewardType interface, handling their own specific logic independently.
+

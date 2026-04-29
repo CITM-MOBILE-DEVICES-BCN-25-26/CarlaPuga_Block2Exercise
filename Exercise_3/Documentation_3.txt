@@ -1,0 +1,17 @@
+##### **Violated SOLID principles**
+
+1. Liskov Substitution Principle (LSP)
+
+##### **Where the problem occurs**
+
+1. LSP: The issue occurs in the Wall subclass, which inherits from the GameEntity parent class. Because a wall cannot actually move, it throws an exception when the Move method is called.
+
+##### **Solution's justification**
+
+An interface is created specifically for entities that can move, and the Player class implements this contract to define its Move() function. 
+
+1. GameEntity: The Move method is removed from the base class since not all objects of this type can move.
+2. IMovable: An interface is created for entities that can move.  
+3. Both Player and Wall classes inherit from GameEntity (since both are entities), but only Player implements IMovable and its Move() method. 
+4. The IMovable interface is passed as a parameter to the MoveEntity() method instead of the GameEntity base class. This ensures that the system can only attempt to move entities that strictly follow the movement contract. 
+
